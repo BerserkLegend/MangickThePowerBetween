@@ -8,6 +8,7 @@ public class EnemyController : MonoBehaviour
     public int attackDamage = 5;
     public float balanceDamage = 20f;
     public float attackCooldown = 2f;
+    public bool isHeavyAttack = false;
 
     private Transform player;
     private float lastAttackTime;
@@ -59,7 +60,7 @@ public class EnemyController : MonoBehaviour
                 PlayerStats playerStats = player.GetComponent<PlayerStats>();
                 if (playerStats != null)
                 {
-                    playerStats.TakeDamage(attackDamage, balanceDamage);
+                    playerStats.TakeDamage(attackDamage, balanceDamage, transform.position, isHeavyAttack);
                     Debug.Log("<color=red>ВРАГ: Нанес урон игроку!</color>");
                 }
             }

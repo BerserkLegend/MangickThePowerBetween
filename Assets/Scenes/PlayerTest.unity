@@ -1039,6 +1039,12 @@ MonoBehaviour:
   attackDamage: 5
   balanceDamage: 20
   attackCooldown: 2
+  isHeavyAttack: 0
+--- !u!4 &1380671488 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2850543336550465822, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+  m_PrefabInstance: {fileID: 7776012389894086647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1417626884
 GameObject:
   m_ObjectHideFlags: 0
@@ -1615,6 +1621,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4488717087468426436, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: attackPoint
+      value: 
+      objectReference: {fileID: 1380671488}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

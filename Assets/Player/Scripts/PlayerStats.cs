@@ -51,17 +51,18 @@ public class PlayerStats : MonoBehaviour
     public float staminaRegenDelay = 0.5f; 
     private float lastStaminaUseTime;
 
+    private ShieldWeapon shieldWeapon;
+
     void Start()
     {
         currentHealth = unlockedHpSectors * hpPerSector; 
-        
         currentMana = unlockedManaSectors * manaPerSector; 
-
         currentStamina = maxStamina;
-        
         currentBalance = maxBalance;
+
         playerMovement = GetComponent<PlayerControl>();
         anim = GetComponent<Animator>();
+        shieldWeapon = GetComponentInChildren<ShieldWeapon>(true);
     }
 
     void Update()
@@ -100,6 +101,7 @@ public class PlayerStats : MonoBehaviour
                 adrenalineTimer = 0f;
             }
         }
+
         if (currentStamina < maxStamina && Time.time >= lastStaminaUseTime + staminaRegenDelay)
         {
             currentStamina += staminaRegenRate * Time.deltaTime;
@@ -110,12 +112,28 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int hpDamage, float balanceDamage)
+    public void TakeDamage(int hpDamage, float balanceDamage, Vector2 attackerPosition = default, bool isHeavyAttack = false)
     {
         if (playerMovement != null && playerMovement.isInvulnerable) return;
 
-        currentAdrenaline = 0; 
-        UpdateAnimationSpeed();
+        if (shieldWeapon != null && shieldWeapon.gameObject.activeInHierarchy)
+        {
+            if (shieldWeapon.TryDefend(attackerPosition, hpDamage, balanceDamage, isHeavyAttack))
+            {
+                return;
+            }
+        }
+
+        if (hpDamage > 0)
+        {
+            currentAdrenaline = 0;
+            UpdateAnimationSpeed();
+
+            if (shieldWeapon != null)
+            {
+                shieldWeapon.OnPlayerTookHealthDamage();
+            }
+        }
 
         int finalHpDamage = isStunned ? hpDamage * stunDamageMultiplier : hpDamage;
         
@@ -128,15 +146,19 @@ public class PlayerStats : MonoBehaviour
             return;
         }
 
-        if (!isStunned)
-        {
-            currentBalance -= balanceDamage;
-            lastBalanceDamageTime = Time.time;
+        ApplyBalanceDamageOnly(balanceDamage);
+    }
 
-            if (currentBalance <= 0)
-            {
-                StartCoroutine(StunRoutine());
-            }
+    public void ApplyBalanceDamageOnly(float balanceDamage)
+    {
+        if (isStunned || balanceDamage <= 0f) return;
+
+        currentBalance -= balanceDamage;
+        lastBalanceDamageTime = Time.time;
+
+        if (currentBalance <= 0f)
+        {
+            StartCoroutine(StunRoutine());
         }
     }
 

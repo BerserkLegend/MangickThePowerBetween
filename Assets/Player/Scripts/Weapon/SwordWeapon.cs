@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class SwordWeapon : WeaponBase
-{   [SerializeField] private Animator anim;
+{
+    [SerializeField] private Animator anim;
 
     [Header("Swipe (Basic)")]
     public float swipeDamage = 10f;
@@ -21,12 +22,23 @@ public class SwordWeapon : WeaponBase
     public float parryFrames = 8f;
     public float thrustActiveFrames = 5f;
     
-    private bool isAttacking = false;
     public bool isParrying { get; private set; }
     private bool parrySuccessful = false;
 
     private int comboStep = 0;
     private bool continueCombo = false;
+
+    void Start()
+    {
+        if (anim == null)
+        {
+            anim = GetComponentInParent<Animator>();
+        }
+        if (playerControl == null)
+        {
+            playerControl = GetComponentInParent<PlayerControl>();
+        }
+    }
 
     public override void ExecuteBasicAttack()
     {
@@ -79,7 +91,7 @@ public class SwordWeapon : WeaponBase
         {
             comboStep = 2;
             continueCombo = false;
-            
+
             anim.SetTrigger("Attack2");
             AimTowardsMouse();
             
@@ -124,6 +136,7 @@ public class SwordWeapon : WeaponBase
     private IEnumerator CounterThrustRoutine()
     {
         isAttacking = true;
+        AimTowardsMouse();
         parrySuccessful = false;
         isParrying = true;
 
@@ -146,7 +159,6 @@ public class SwordWeapon : WeaponBase
         }
 
         yield return new WaitForSeconds(thrustActiveFrames / targetFPS);
-
         yield return new WaitForSeconds(recoveryFrames / targetFPS);
         
         isAttacking = false;
@@ -162,6 +174,10 @@ public class SwordWeapon : WeaponBase
 
     private void AimTowardsMouse()
     {
+        if (playerControl != null)
+        {
+            playerControl.FaceCursor();
+        }
         if (Camera.main != null && Mouse.current != null)
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());

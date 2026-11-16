@@ -52,7 +52,7 @@
                     "id": "048669af-2d1d-4b66-88b7-b138c928058b",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Press(behavior=2)",
                     "initialStateCheck": true,
                     "priority": 0
                 },
@@ -64,6 +64,16 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "SwitchWeapon",
+                    "type": "Button",
+                    "id": "4db7c692-37d0-47b8-b7f3-fe03689b4ec0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
                     "priority": 0
                 }
             ],
@@ -126,8 +136,8 @@
                 {
                     "name": "",
                     "id": "629f5a2a-36ae-460b-8199-0199c948c842",
-                    "path": "<Keyboard>/space",
-                    "interactions": "MultiTap",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Roll",
@@ -153,6 +163,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "PrimaryAttack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a05db2f7-babd-4d1a-be62-2c9589c72ca6",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SwitchWeapon",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

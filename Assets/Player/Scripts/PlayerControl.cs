@@ -37,6 +37,9 @@ public class PlayerControl : MonoBehaviour
     [Header("Weapons")]
     public WeaponBase primaryWeapon;
     public WeaponBase secondaryWeapon;
+    private WeaponBase activeWeapon;
+
+    [HideInInspector] public bool isMovementLocked;
 
     private Animator anim;
 
@@ -46,14 +49,19 @@ public class PlayerControl : MonoBehaviour
         stats = GetComponent<PlayerStats>();
         originalScale = transform.localScale;
         anim = GetComponent<Animator>();
+
         if (primaryWeapon != null)
         {
             primaryWeapon.Initialize(stats, this);
+            primaryWeapon.gameObject.SetActive(true);
         }
         if (secondaryWeapon != null)
         {
             secondaryWeapon.Initialize(stats, this);
+            secondaryWeapon.gameObject.SetActive(false);
         }
+
+        activeWeapon = primaryWeapon != null ? primaryWeapon : secondaryWeapon;
     }
 
     void Update()
@@ -88,15 +96,11 @@ public class PlayerControl : MonoBehaviour
         anim.SetFloat("Speed", Mathf.Abs(horizontalInput));
         anim.SetBool("isGrounded", isGrounded);
         anim.SetFloat("yVelocity", rb.linearVelocity.y);
-        
-        if (Camera.main != null && Mouse.current != null)
+
+        bool isAttacking = (activeWeapon != null && activeWeapon.isAttacking) || (secondaryWeapon != null && secondaryWeapon.isAttacking);
+        if (!isAttacking && !isRolling && Mathf.Abs(horizontalInput) > 0.01f)
         {
-            Vector2 screenMousePosition = Mouse.current.position.ReadValue();
-            Vector3 worldMousePosition = Camera.main.ScreenToWorldPoint(screenMousePosition);
-    
-            float facingDirection = worldMousePosition.x > transform.position.x ? 1f : -1f;
-    
-            transform.localScale = new Vector3(facingDirection * Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
+            FaceDirection(horizontalInput);
         }
     }
 
@@ -118,9 +122,9 @@ public class PlayerControl : MonoBehaviour
         }
     }
 
-    void OnRoll(InputValue value)
+   void OnRoll(InputValue value)
     {
-        if (!isRolling && stats != null && !stats.isStunned)
+        if (isGrounded && !isRolling && stats != null && !stats.isStunned)
         {
             if (stats.TryConsumeStamina())
             {
@@ -160,23 +164,65 @@ public class PlayerControl : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (isRolling) return; 
+        if (isRolling || isMovementLocked) return; 
 
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
         rb.linearVelocity = new Vector2(horizontalInput * currentSpeed, rb.linearVelocity.y);
     }
     void OnPrimaryAttack(InputValue value)
     {
-        if (value.isPressed && primaryWeapon != null)
+        if (activeWeapon == null) return;
+
+        if (value.isPressed)
         {
-            primaryWeapon.ExecuteBasicAttack();
+            activeWeapon.ExecuteBasicAttack();
+        }
+        else
+        {
+            activeWeapon.ReleaseBasicAttack();
         }
     }
     void OnSecondaryAttack(InputValue value)
     {
-        if (value.isPressed && primaryWeapon != null)
+        if (value.isPressed && activeWeapon != null)
         {
-            primaryWeapon.ExecuteSpecialAttack();
+            activeWeapon.ExecuteSpecialAttack();
         }
     }
+
+    void OnSwitchWeapon(InputValue value)
+    {
+        if (!value.isPressed || isRolling || isMovementLocked) return;
+        if (primaryWeapon == null || secondaryWeapon == null) return;
+        if (activeWeapon != null && activeWeapon.isAttacking) return;
+
+        activeWeapon.OnUnequip();
+        activeWeapon.gameObject.SetActive(false);
+
+        activeWeapon = (activeWeapon == primaryWeapon) ? secondaryWeapon : primaryWeapon;
+        activeWeapon.gameObject.SetActive(true);
+    }
+
+    public void FaceDirection(float directionX)
+    {
+        if (Mathf.Abs(directionX) < 0.01f) return;
+
+        float facingDirection = directionX > 0f ? 1f : -1f;
+        transform.localScale = new Vector3(
+            facingDirection * Mathf.Abs(originalScale.x),
+            originalScale.y,
+            originalScale.z
+        );
+    }
+
+    public void FaceCursor()
+    {
+        if (Camera.main == null || Mouse.current == null) return;
+
+        Vector2 screenMousePosition = Mouse.current.position.ReadValue();
+        Vector3 worldMousePosition = Camera.main.ScreenToWorldPoint(screenMousePosition);
+        float directionToMouse = worldMousePosition.x - transform.position.x;
+
+        FaceDirection(directionToMouse);
+    }       
 }
