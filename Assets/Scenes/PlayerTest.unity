@@ -170,7 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1, g: 0.1, b: 0.1, a: 1}
+  m_Color: {r: 0.20784314, g: 0.19215687, b: 0.18039216, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -758,7 +758,7 @@ Transform:
   m_GameObject: {fileID: 613333216}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10, y: 2, z: -10}
+  m_LocalPosition: {x: -2.9, y: -11.9, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -815,7 +815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  m_Color: {r: 0.20784314, g: 0.19215687, b: 0.18039216, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -925,7 +925,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1368881823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1161,7 +1161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  m_Color: {r: 0.20784314, g: 0.19215687, b: 0.18039216, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1236,7 +1236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.15686275, g: 0.32941177, b: 0.22745098, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1292,7 +1292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 1, a: 1}
+  m_Color: {r: 0.7058824, g: 0.627451, b: 0.26666668, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1415,7 +1415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.74509805, g: 0.74509805, b: 0.7254902, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1547,7 +1547,7 @@ Transform:
   m_GameObject: {fileID: 2033950976}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10, y: 2, z: -10}
+  m_LocalPosition: {x: -2.9, y: -11.9, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1648,11 +1648,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3080249945891180102, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10
+      value: -2.9
       objectReference: {fileID: 0}
     - target: {fileID: 3080249945891180102, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: -11.9
       objectReference: {fileID: 0}
     - target: {fileID: 3080249945891180102, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1686,13 +1686,49 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3221556175477177497, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: rollCost
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3221556175477177497, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: maxStamina
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3221556175477177497, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: staminaRegenRate
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 4488717087468426436, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
       propertyPath: attackPoint
       value: 
       objectReference: {fileID: 1380671488}
     - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: runSpeed
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: jumpForce
+      value: 16.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: rollForce
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: walkSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: coyoteTime
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
       propertyPath: textReference
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842209994250912577, guid: 79a4b1071b6af4f428bcc8a73cea53a9, type: 3}
+      propertyPath: isInvulnerable
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
